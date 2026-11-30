@@ -125,6 +125,10 @@ paths:
     $ref: "./account-data-api.yaml#/paths/~1api~1v1~1account~1transactions"
   /api/v1/account/trades:
     $ref: "./account-data-api.yaml#/paths/~1api~1v1~1account~1trades"
+  /api/v1/account/history/export:
+    $ref: "./account-data-api.yaml#/paths/~1api~1v1~1account~1history~1export"
+  /api/v1/account/history/export/{id}:
+    $ref: "./account-data-api.yaml#/paths/~1api~1v1~1account~1history~1export~1{id}"
   /api/v1/account/sponsorTx:
     $ref: "./account-data-api.yaml#/paths/~1api~1v1~1account~1sponsorTx"
   /api/v1/account/valueHistory:

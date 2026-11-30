@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "1.22.0"
+__version__ = "1.23.0"
 
 # import apis into sdk package
 from openapi_client.api.account_data_api import AccountDataApi
@@ -105,6 +105,9 @@ from openapi_client.models.get_affiliate_interval_overview200_response import Ge
 from openapi_client.models.get_affiliate_leader_dashboard200_response import GetAffiliateLeaderDashboard200Response
 from openapi_client.models.get_affiliate_overview200_response import GetAffiliateOverview200Response
 from openapi_client.models.get_spot_reward_claims200_response import GetSpotRewardClaims200Response
+from openapi_client.models.history_export import HistoryExport
+from openapi_client.models.history_export_response import HistoryExportResponse
+from openapi_client.models.history_export_status import HistoryExportStatus
 from openapi_client.models.interval_metadata import IntervalMetadata
 from openapi_client.models.interval_rewards import IntervalRewards
 from openapi_client.models.iss_base64_details import IssBase64Details

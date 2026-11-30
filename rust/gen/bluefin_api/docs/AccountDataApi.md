@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**get_account_details**](AccountDataApi.md#get_account_details) | **GET** /api/v1/account | /account
 [**get_account_funding_rate_history**](AccountDataApi.md#get_account_funding_rate_history) | **GET** /api/v1/account/fundingRateHistory | /account/fundingRateHistory
+[**get_account_history_export**](AccountDataApi.md#get_account_history_export) | **GET** /api/v1/account/history/export/{id} | /account/history/export/{id}
 [**get_account_preferences**](AccountDataApi.md#get_account_preferences) | **GET** /api/v1/account/preferences | /account/preferences
 [**get_account_trades**](AccountDataApi.md#get_account_trades) | **GET** /api/v1/account/trades | /account/trades
 [**get_account_transaction_history**](AccountDataApi.md#get_account_transaction_history) | **GET** /api/v1/account/transactions | /account/transactions
@@ -13,6 +14,7 @@ Method | HTTP request | Description
 [**get_account_value_history_by_account**](AccountDataApi.md#get_account_value_history_by_account) | **GET** /api/v1/accounts/{accountAddress}/valueHistory | /accounts/{accountAddress}/valueHistory
 [**patch_account_group_id**](AccountDataApi.md#patch_account_group_id) | **PATCH** /api/v1/account/groupId | Set the group ID for an account.
 [**put_account_preferences**](AccountDataApi.md#put_account_preferences) | **PUT** /api/v1/account/preferences | /account/preferences
+[**request_account_history_export**](AccountDataApi.md#request_account_history_export) | **POST** /api/v1/account/history/export | /account/history/export
 [**sponsor_tx**](AccountDataApi.md#sponsor_tx) | **POST** /api/v1/account/sponsorTx | /account/sponsorTx
 
 
@@ -68,6 +70,36 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::AccountFundingRateHistory**](AccountFundingRateHistory.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_account_history_export
+
+> models::HistoryExport get_account_history_export(id)
+/account/history/export/{id}
+
+Returns the status of a history export queued for the signed-in account and, once it is ready, a short-lived presigned S3 link to download the zip. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **uuid::Uuid** | Export ID returned by POST /account/history/export. | [required] |
+
+### Return type
+
+[**models::HistoryExport**](HistoryExport.md)
 
 ### Authorization
 
@@ -293,6 +325,33 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## request_account_history_export
+
+> models::HistoryExportResponse request_account_history_export()
+/account/history/export
+
+Queues a zipped CSV of the signed-in account's full history: fills, funding payments, deposits, withdrawals and other balance changes. Returns the ID of an export that is already queued, running, or ready and up to date instead of queuing another. 
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::HistoryExportResponse**](HistoryExportResponse.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

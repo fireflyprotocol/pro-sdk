@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**get_account_details**](AccountDataApi.md#get_account_details) | **GET** /api/v1/account | /account
 [**get_account_funding_rate_history**](AccountDataApi.md#get_account_funding_rate_history) | **GET** /api/v1/account/fundingRateHistory | /account/fundingRateHistory
+[**get_account_history_export**](AccountDataApi.md#get_account_history_export) | **GET** /api/v1/account/history/export/{id} | /account/history/export/{id}
 [**get_account_preferences**](AccountDataApi.md#get_account_preferences) | **GET** /api/v1/account/preferences | /account/preferences
 [**get_account_trades**](AccountDataApi.md#get_account_trades) | **GET** /api/v1/account/trades | /account/trades
 [**get_account_transaction_history**](AccountDataApi.md#get_account_transaction_history) | **GET** /api/v1/account/transactions | /account/transactions
@@ -13,6 +14,7 @@ Method | HTTP request | Description
 [**get_account_value_history_by_account**](AccountDataApi.md#get_account_value_history_by_account) | **GET** /api/v1/accounts/{accountAddress}/valueHistory | /accounts/{accountAddress}/valueHistory
 [**patch_account_group_id**](AccountDataApi.md#patch_account_group_id) | **PATCH** /api/v1/account/groupId | Set the group ID for an account.
 [**put_account_preferences**](AccountDataApi.md#put_account_preferences) | **PUT** /api/v1/account/preferences | /account/preferences
+[**request_account_history_export**](AccountDataApi.md#request_account_history_export) | **POST** /api/v1/account/history/export | /account/history/export
 [**sponsor_tx**](AccountDataApi.md#sponsor_tx) | **POST** /api/v1/account/sponsorTx | /account/sponsorTx
 
 
@@ -175,6 +177,89 @@ Name | Type | Description  | Notes
 **401** | unauthorized access |  -  |
 **404** | account not found |  -  |
 **500** | internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_account_history_export**
+> HistoryExport get_account_history_export(id)
+
+/account/history/export/{id}
+
+Returns the status of a history export queued for the signed-in account and, once it
+is ready, a short-lived presigned S3 link to download the zip.
+
+
+### Example
+
+* Bearer (JWT) Authentication (bearerAuth):
+
+```python
+import openapi_client
+from openapi_client.models.history_export import HistoryExport
+from openapi_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.sui-staging.bluefin.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = openapi_client.Configuration(
+    host = "https://api.sui-staging.bluefin.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): bearerAuth
+configuration = openapi_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+async with openapi_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = openapi_client.AccountDataApi(api_client)
+    id = 'id_example' # str | Export ID returned by POST /account/history/export.
+
+    try:
+        # /account/history/export/{id}
+        api_response = await api_instance.get_account_history_export(id)
+        print("The response of AccountDataApi->get_account_history_export:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AccountDataApi->get_account_history_export: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**| Export ID returned by POST /account/history/export. | 
+
+### Return type
+
+[**HistoryExport**](HistoryExport.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The export&#39;s status, and a download link once it is ready. |  -  |
+**400** | Invalid request - missing or invalid authentication token, or an invalid export ID |  -  |
+**404** | History export is disabled, or no export with that ID belongs to the signed-in account |  -  |
+**500** | Internal server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -759,6 +844,86 @@ void (empty response body)
 **404** | account not found |  -  |
 **413** | request entity too large |  -  |
 **500** | internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **request_account_history_export**
+> HistoryExportResponse request_account_history_export()
+
+/account/history/export
+
+Queues a zipped CSV of the signed-in account's full history: fills, funding payments,
+deposits, withdrawals and other balance changes. Returns the ID of an export that is
+already queued, running, or ready and up to date instead of queuing another.
+
+
+### Example
+
+* Bearer (JWT) Authentication (bearerAuth):
+
+```python
+import openapi_client
+from openapi_client.models.history_export_response import HistoryExportResponse
+from openapi_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.sui-staging.bluefin.io
+# See configuration.py for a list of all supported configuration parameters.
+configuration = openapi_client.Configuration(
+    host = "https://api.sui-staging.bluefin.io"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (JWT): bearerAuth
+configuration = openapi_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+async with openapi_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = openapi_client.AccountDataApi(api_client)
+
+    try:
+        # /account/history/export
+        api_response = await api_instance.request_account_history_export()
+        print("The response of AccountDataApi->request_account_history_export:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AccountDataApi->request_account_history_export: %s\n" % e)
+```
+
+
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**HistoryExportResponse**](HistoryExportResponse.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Export queued, or an existing export returned. |  -  |
+**400** | Invalid request - missing or invalid authentication token |  -  |
+**404** | History export is disabled |  -  |
+**500** | Internal server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

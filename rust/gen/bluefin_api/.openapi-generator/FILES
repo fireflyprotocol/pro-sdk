@@ -1,5 +1,4 @@
 .gitignore
-.openapi-generator-ignore
 .travis.yml
 Cargo.toml
 README.md
@@ -74,6 +73,9 @@ docs/GetAffiliateIntervalOverview200Response.md
 docs/GetAffiliateLeaderDashboard200Response.md
 docs/GetAffiliateOverview200Response.md
 docs/GetSpotRewardClaims200Response.md
+docs/HistoryExport.md
+docs/HistoryExportResponse.md
+docs/HistoryExportStatus.md
 docs/IntervalMetadata.md
 docs/IntervalRewards.md
 docs/IssBase64Details.md
@@ -244,6 +246,9 @@ src/models/get_affiliate_interval_overview_200_response.rs
 src/models/get_affiliate_leader_dashboard_200_response.rs
 src/models/get_affiliate_overview_200_response.rs
 src/models/get_spot_reward_claims_200_response.rs
+src/models/history_export.rs
+src/models/history_export_response.rs
+src/models/history_export_status.rs
 src/models/interval_metadata.rs
 src/models/interval_rewards.rs
 src/models/iss_base64_details.rs

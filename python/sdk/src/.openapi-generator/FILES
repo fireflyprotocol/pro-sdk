@@ -81,6 +81,9 @@ openapi_client/docs/GetAffiliateIntervalOverview200Response.md
 openapi_client/docs/GetAffiliateLeaderDashboard200Response.md
 openapi_client/docs/GetAffiliateOverview200Response.md
 openapi_client/docs/GetSpotRewardClaims200Response.md
+openapi_client/docs/HistoryExport.md
+openapi_client/docs/HistoryExportResponse.md
+openapi_client/docs/HistoryExportStatus.md
 openapi_client/docs/IntervalMetadata.md
 openapi_client/docs/IntervalRewards.md
 openapi_client/docs/IssBase64Details.md
@@ -242,6 +245,9 @@ openapi_client/models/get_affiliate_interval_overview200_response.py
 openapi_client/models/get_affiliate_leader_dashboard200_response.py
 openapi_client/models/get_affiliate_overview200_response.py
 openapi_client/models/get_spot_reward_claims200_response.py
+openapi_client/models/history_export.py
+openapi_client/models/history_export_response.py
+openapi_client/models/history_export_status.py
 openapi_client/models/interval_metadata.py
 openapi_client/models/interval_rewards.py
 openapi_client/models/iss_base64_details.py
@@ -331,4 +337,7 @@ openapi_client/models/zk_login_zkp_request.py
 openapi_client/models/zk_login_zkp_response.py
 openapi_client/rest.py
 openapi_client/test/__init__.py
+openapi_client/test/test_history_export.py
+openapi_client/test/test_history_export_response.py
+openapi_client/test/test_history_export_status.py
 openapi_client_README.md
