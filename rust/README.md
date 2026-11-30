@@ -74,6 +74,10 @@ repository. These APIs include:
 
 > Example usage for REST APIs can be found in the `examples` folder.
 
+> **Warning:** `HistoryExport::url` is a presigned link that anyone can use to download the account history export
+> until it expires. Do not log the `HistoryExport` value or its `url`; its `Debug` output prints the link in full.
+> See `examples/account-history-export.rs` for the request-then-poll flow.
+
 ### WebSocket APIs
 
 WebSocket APIs enable real-time market data and event subscription. Documentation for WebSocket messages is available

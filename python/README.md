@@ -19,6 +19,13 @@ pip install -r requirements.txt
 
 Examples of usage are in the `python/example` directory.  The example is a simple script that
 
+## Account history export
+`request_account_history_export()` queues a zipped CSV of the account's full history and returns its ID. Poll
+`get_account_history_export(id)` until `status` is `ready`, then download the zip from `url`. See `python/example/main.py`.
+
+WARNING: `url` is a presigned link that anyone can use to download the export until it expires. Do not log the
+`HistoryExport` object or its `url`; its `repr` and `to_str()` print the link in full.
+
 ## Contributing
 
 ### Setup

@@ -129,6 +129,12 @@ const tradeHistory = await client.accountDataApi.getAccountTrades(
 console.log("Trade history:", tradeHistory.data);
 ```
 
+### 5. Export Account History
+
+`requestAccountHistoryExport()` queues a zipped CSV of the account's full history and returns its ID. Poll `getAccountHistoryExport(id)` until `status` is `ready`, then download the zip from `url`.
+
+> **Warning:** `url` is a presigned link that anyone can use to download the export until it expires. Do not log the `HistoryExport` object or its `url`.
+
 ## WebSocket Streams
 
 ### Market Data Stream
