@@ -6,6 +6,7 @@ All URIs are relative to *https://api.sui-staging.bluefin.io*
 |------------- | ------------- | -------------|
 |[**getAccountDetails**](#getaccountdetails) | **GET** /api/v1/account | /account|
 |[**getAccountFundingRateHistory**](#getaccountfundingratehistory) | **GET** /api/v1/account/fundingRateHistory | /account/fundingRateHistory|
+|[**getAccountHistoryExport**](#getaccounthistoryexport) | **GET** /api/v1/account/history/export/{id} | /account/history/export/{id}|
 |[**getAccountPreferences**](#getaccountpreferences) | **GET** /api/v1/account/preferences | /account/preferences|
 |[**getAccountTrades**](#getaccounttrades) | **GET** /api/v1/account/trades | /account/trades|
 |[**getAccountTransactionHistory**](#getaccounttransactionhistory) | **GET** /api/v1/account/transactions | /account/transactions|
@@ -13,6 +14,7 @@ All URIs are relative to *https://api.sui-staging.bluefin.io*
 |[**getAccountValueHistoryByAccount**](#getaccountvaluehistorybyaccount) | **GET** /api/v1/accounts/{accountAddress}/valueHistory | /accounts/{accountAddress}/valueHistory|
 |[**patchAccountGroupID**](#patchaccountgroupid) | **PATCH** /api/v1/account/groupId | Set the group ID for an account.|
 |[**putAccountPreferences**](#putaccountpreferences) | **PUT** /api/v1/account/preferences | /account/preferences|
+|[**requestAccountHistoryExport**](#requestaccounthistoryexport) | **POST** /api/v1/account/history/export | /account/history/export|
 |[**sponsorTx**](#sponsortx) | **POST** /api/v1/account/sponsorTx | /account/sponsorTx|
 
 # **getAccountDetails**
@@ -134,6 +136,60 @@ const { status, data } = await apiInstance.getAccountFundingRateHistory(
 |**401** | unauthorized access |  -  |
 |**404** | account not found |  -  |
 |**500** | internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getAccountHistoryExport**
+> HistoryExport getAccountHistoryExport()
+
+Returns the status of a history export queued for the signed-in account and, once it is ready, a short-lived presigned S3 link to download the zip. 
+
+### Example
+
+```typescript
+import {
+    AccountDataApi,
+    Configuration
+} from '@bluefin/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AccountDataApi(configuration);
+
+let id: string; //Export ID returned by POST /account/history/export. (default to undefined)
+
+const { status, data } = await apiInstance.getAccountHistoryExport(
+    id
+);
+```
+
+### Parameters
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **id** | [**string**] | Export ID returned by POST /account/history/export. | defaults to undefined|
+
+
+### Return type
+
+**HistoryExport**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**200** | The export\&#39;s status, and a download link once it is ready. |  -  |
+|**400** | Invalid request - missing or invalid authentication token, or an invalid export ID |  -  |
+|**404** | History export is disabled, or no export with that ID belongs to the signed-in account |  -  |
+|**500** | Internal server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -544,6 +600,53 @@ void (empty response body)
 |**404** | account not found |  -  |
 |**413** | request entity too large |  -  |
 |**500** | internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **requestAccountHistoryExport**
+> HistoryExportResponse requestAccountHistoryExport()
+
+Queues a zipped CSV of the signed-in account\'s full history: fills, funding payments, deposits, withdrawals and other balance changes. Returns the ID of an export that is already queued, running, or ready and up to date instead of queuing another. 
+
+### Example
+
+```typescript
+import {
+    AccountDataApi,
+    Configuration
+} from '@bluefin/api-client';
+
+const configuration = new Configuration();
+const apiInstance = new AccountDataApi(configuration);
+
+const { status, data } = await apiInstance.requestAccountHistoryExport();
+```
+
+### Parameters
+This endpoint does not have any parameters.
+
+
+### Return type
+
+**HistoryExportResponse**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+|**202** | Export queued, or an existing export returned. |  -  |
+|**400** | Invalid request - missing or invalid authentication token |  -  |
+|**404** | History export is disabled |  -  |
+|**500** | Internal server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

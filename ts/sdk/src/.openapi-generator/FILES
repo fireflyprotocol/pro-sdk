@@ -75,6 +75,9 @@ docs/GetAffiliateIntervalOverview200Response.md
 docs/GetAffiliateLeaderDashboard200Response.md
 docs/GetAffiliateOverview200Response.md
 docs/GetSpotRewardClaims200Response.md
+docs/HistoryExport.md
+docs/HistoryExportResponse.md
+docs/HistoryExportStatus.md
 docs/IntervalMetadata.md
 docs/IntervalRewards.md
 docs/IssBase64Details.md

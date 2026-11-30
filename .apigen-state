@@ -1,11 +1,11 @@
 {
   "version": "1",
   "algorithm": "sha256",
-  "generated_at": "2026-10-29T15:57:26.956791Z",
+  "generated_at": "2026-11-30T19:44:55.719080Z",
   "spec_files": {
-    "resources/account-data-api.yaml": "ca145d50d48e0f3709130af89cf0feb3416c36adbd54b5ad40740f55217f94af",
+    "resources/account-data-api.yaml": "39084447a295a0907365cec1553360672342248f55d0700a767d63080cd3a2a2",
     "resources/auth-api.yaml": "01e54ca1a13d2d6307e0d3a9ea38f816902521e7c85998f0f21a1353cc54fb76",
-    "resources/bluefin-api.yaml": "27c095db0279a96408e4b60840d791c344fd40a380d4edb3bbf1f68b68ff7f2d",
+    "resources/bluefin-api.yaml": "e1be3c522a6f9dff9358cf5f67ff08ab724d991285363f004ad92f83d701a840",
     "resources/common.yaml": "760ce6c130e31c3f0eafd692ca5d834499c7f24a15157fb4b43d05bd1043a0c0",
     "resources/exchange-common-api.yaml": "3c84fcdfa44e689c2465b79dab3dd0d2a2a1777ad207e167c64c457fcba58006",
     "resources/exchange-pro-api.yaml": "a9b065f87a8c5992667eee65f3680f178de693f0a01c82726f0378547a2b540f",
@@ -14,5 +14,5 @@
     "resources/vera-api.yaml": "f4c51b5f6614dd4e3b9f5f1f01f945e06d9090849530ecb916ad4ae18d8f61a0",
     "resources/websocket-api.yaml": "ff3458af8e3788bf0ae94159a60b0964186bed574aa4ec1edac70fae9d25c06a"
   },
-  "combined_hash": "13e2104bd6fe752d0cf6d120281300f3f3c00fe4a88005ba17ad1c8f6ac2a7dd"
+  "combined_hash": "425769270128f4803f94738673550791d1878e90b14fd9153f28b9979e5508fc"
 }

@@ -2859,6 +2859,88 @@ export interface GetSpotRewardClaims200Response {
 /**
  * 
  * @export
+ * @interface HistoryExport
+ */
+export interface HistoryExport {
+    /**
+     * Export ID
+     * @type {string}
+     * @memberof HistoryExport
+     */
+    'id': string;
+    /**
+     * 
+     * @type {HistoryExportStatus}
+     * @memberof HistoryExport
+     */
+    'status': HistoryExportStatus;
+    /**
+     * When the export was generated, in milliseconds since Unix epoch. Present only once the export is ready.
+     * @type {number}
+     * @memberof HistoryExport
+     */
+    'generatedAtMillis'?: number;
+    /**
+     * Number of data rows in the export. Present only once the export is ready.
+     * @type {number}
+     * @memberof HistoryExport
+     */
+    'rowCount'?: number;
+    /**
+     * Size of the zip file in bytes. Present only once the export is ready.
+     * @type {number}
+     * @memberof HistoryExport
+     */
+    'sizeBytes'?: number;
+    /**
+     * Presigned S3 URL to download the zip. Present only once the export is ready; valid for a short, limited time.
+     * @type {string}
+     * @memberof HistoryExport
+     */
+    'url'?: string;
+}
+
+
+/**
+ * 
+ * @export
+ * @interface HistoryExportResponse
+ */
+export interface HistoryExportResponse {
+    /**
+     * Export ID
+     * @type {string}
+     * @memberof HistoryExportResponse
+     */
+    'id': string;
+    /**
+     * 
+     * @type {HistoryExportStatus}
+     * @memberof HistoryExportResponse
+     */
+    'status': HistoryExportStatus;
+}
+
+
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
+export const HistoryExportStatus = {
+    HistoryExportStatusPending: 'pending',
+    HistoryExportStatusRunning: 'running',
+    HistoryExportStatusReady: 'ready',
+    HistoryExportStatusFailed: 'failed'
+} as const;
+
+export type HistoryExportStatus = typeof HistoryExportStatus[keyof typeof HistoryExportStatus];
+
+
+/**
+ * 
+ * @export
  * @interface IntervalMetadata
  */
 export interface IntervalMetadata {
@@ -6319,6 +6401,44 @@ export const AccountDataApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
+         * Returns the status of a history export queued for the signed-in account and, once it is ready, a short-lived presigned S3 link to download the zip. 
+         * @summary /account/history/export/{id}
+         * @param {string} id Export ID returned by POST /account/history/export.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAccountHistoryExport: async (id: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('getAccountHistoryExport', 'id', id)
+            const localVarPath = `/api/v1/account/history/export/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Retrieves the user\'s account preferences.
          * @summary /account/preferences
          * @param {*} [options] Override http request option.
@@ -6636,6 +6756,40 @@ export const AccountDataApiAxiosParamCreator = function (configuration?: Configu
             };
         },
         /**
+         * Queues a zipped CSV of the signed-in account\'s full history: fills, funding payments, deposits, withdrawals and other balance changes. Returns the ID of an export that is already queued, running, or ready and up to date instead of queuing another. 
+         * @summary /account/history/export
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        requestAccountHistoryExport: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/v1/account/history/export`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            // authentication bearerAuth required
+            // http bearer authentication required
+            await setBearerAuthToObject(localVarHeaderParameter, configuration)
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
          * Sponsors a transaction if it\'s eligible for sponsorship based on allowlisted methods and kinds.
          * @summary /account/sponsorTx
          * @param {SponsorTxRequest} sponsorTxRequest 
@@ -6713,6 +6867,19 @@ export const AccountDataApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getAccountFundingRateHistory(accountAddress, limit, page, startTimeAtMillis, endTimeAtMillis, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AccountDataApi.getAccountFundingRateHistory']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Returns the status of a history export queued for the signed-in account and, once it is ready, a short-lived presigned S3 link to download the zip. 
+         * @summary /account/history/export/{id}
+         * @param {string} id Export ID returned by POST /account/history/export.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getAccountHistoryExport(id: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<HistoryExport>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getAccountHistoryExport(id, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AccountDataApi.getAccountHistoryExport']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -6816,6 +6983,18 @@ export const AccountDataApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
+         * Queues a zipped CSV of the signed-in account\'s full history: fills, funding payments, deposits, withdrawals and other balance changes. Returns the ID of an export that is already queued, running, or ready and up to date instead of queuing another. 
+         * @summary /account/history/export
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async requestAccountHistoryExport(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<HistoryExportResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.requestAccountHistoryExport(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['AccountDataApi.requestAccountHistoryExport']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
          * Sponsors a transaction if it\'s eligible for sponsorship based on allowlisted methods and kinds.
          * @summary /account/sponsorTx
          * @param {SponsorTxRequest} sponsorTxRequest 
@@ -6861,6 +7040,16 @@ export const AccountDataApiFactory = function (configuration?: Configuration, ba
          */
         getAccountFundingRateHistory(accountAddress?: string, limit?: number, page?: number, startTimeAtMillis?: number, endTimeAtMillis?: number, options?: RawAxiosRequestConfig): AxiosPromise<AccountFundingRateHistory> {
             return localVarFp.getAccountFundingRateHistory(accountAddress, limit, page, startTimeAtMillis, endTimeAtMillis, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Returns the status of a history export queued for the signed-in account and, once it is ready, a short-lived presigned S3 link to download the zip. 
+         * @summary /account/history/export/{id}
+         * @param {string} id Export ID returned by POST /account/history/export.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getAccountHistoryExport(id: string, options?: RawAxiosRequestConfig): AxiosPromise<HistoryExport> {
+            return localVarFp.getAccountHistoryExport(id, options).then((request) => request(axios, basePath));
         },
         /**
          * Retrieves the user\'s account preferences.
@@ -6942,6 +7131,15 @@ export const AccountDataApiFactory = function (configuration?: Configuration, ba
             return localVarFp.putAccountPreferences(updateAccountPreferenceRequest, options).then((request) => request(axios, basePath));
         },
         /**
+         * Queues a zipped CSV of the signed-in account\'s full history: fills, funding payments, deposits, withdrawals and other balance changes. Returns the ID of an export that is already queued, running, or ready and up to date instead of queuing another. 
+         * @summary /account/history/export
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        requestAccountHistoryExport(options?: RawAxiosRequestConfig): AxiosPromise<HistoryExportResponse> {
+            return localVarFp.requestAccountHistoryExport(options).then((request) => request(axios, basePath));
+        },
+        /**
          * Sponsors a transaction if it\'s eligible for sponsorship based on allowlisted methods and kinds.
          * @summary /account/sponsorTx
          * @param {SponsorTxRequest} sponsorTxRequest 
@@ -6987,6 +7185,18 @@ export class AccountDataApi extends BaseAPI {
      */
     public getAccountFundingRateHistory(accountAddress?: string, limit?: number, page?: number, startTimeAtMillis?: number, endTimeAtMillis?: number, options?: RawAxiosRequestConfig) {
         return AccountDataApiFp(this.configuration).getAccountFundingRateHistory(accountAddress, limit, page, startTimeAtMillis, endTimeAtMillis, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Returns the status of a history export queued for the signed-in account and, once it is ready, a short-lived presigned S3 link to download the zip. 
+     * @summary /account/history/export/{id}
+     * @param {string} id Export ID returned by POST /account/history/export.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AccountDataApi
+     */
+    public getAccountHistoryExport(id: string, options?: RawAxiosRequestConfig) {
+        return AccountDataApiFp(this.configuration).getAccountHistoryExport(id, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -7080,6 +7290,17 @@ export class AccountDataApi extends BaseAPI {
      */
     public putAccountPreferences(updateAccountPreferenceRequest: UpdateAccountPreferenceRequest, options?: RawAxiosRequestConfig) {
         return AccountDataApiFp(this.configuration).putAccountPreferences(updateAccountPreferenceRequest, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Queues a zipped CSV of the signed-in account\'s full history: fills, funding payments, deposits, withdrawals and other balance changes. Returns the ID of an export that is already queued, running, or ready and up to date instead of queuing another. 
+     * @summary /account/history/export
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof AccountDataApi
+     */
+    public requestAccountHistoryExport(options?: RawAxiosRequestConfig) {
+        return AccountDataApiFp(this.configuration).requestAccountHistoryExport(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

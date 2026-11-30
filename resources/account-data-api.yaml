@@ -556,6 +556,63 @@ components:
         - pnlE9
         - volumeE9
 
+    HistoryExportStatus:
+      type: string
+      enum:
+        - pending
+        - running
+        - ready
+        - failed
+      x-enum-varnames:
+        - HistoryExportStatusPending
+        - HistoryExportStatusRunning
+        - HistoryExportStatusReady
+        - HistoryExportStatusFailed
+    HistoryExportResponse:
+      type: object
+      required:
+        - id
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Export ID
+          example: "3f8b5c1e-6d2a-4a7b-9c4e-1f2d3e4a5b6c"
+        status:
+          $ref: "#/components/schemas/HistoryExportStatus"
+    HistoryExport:
+      type: object
+      required:
+        - id
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Export ID
+          example: "3f8b5c1e-6d2a-4a7b-9c4e-1f2d3e4a5b6c"
+        status:
+          $ref: "#/components/schemas/HistoryExportStatus"
+        generatedAtMillis:
+          type: integer
+          format: int64
+          description: When the export was generated, in milliseconds since Unix epoch. Present only once the export is ready.
+          example: 1569514978020
+        rowCount:
+          type: integer
+          format: int64
+          description: Number of data rows in the export. Present only once the export is ready.
+          example: 1234
+        sizeBytes:
+          type: integer
+          format: int64
+          description: Size of the zip file in bytes. Present only once the export is ready.
+          example: 548213
+        url:
+          type: string
+          description: Presigned S3 URL to download the zip. Present only once the export is ready; valid for a short, limited time.
+          example: "https://bucket.s3.amazonaws.com/0x1234.../export.zip?X-Amz-Signature=..."
     SponsorTxRequest:
       type: object
       required:
@@ -1207,6 +1264,89 @@ paths:
                 $ref: "./common.yaml#/components/schemas/Error"
         "500":
           description: "internal server error"
+          content:
+            application/json:
+              schema:
+                $ref: "./common.yaml#/components/schemas/Error"
+
+  /api/v1/account/history/export:
+    post:
+      tags:
+        - Account Data
+      operationId: requestAccountHistoryExport
+      summary: /account/history/export
+      description: |
+        Queues a zipped CSV of the signed-in account's full history: fills, funding payments,
+        deposits, withdrawals and other balance changes. Returns the ID of an export that is
+        already queued, running, or ready and up to date instead of queuing another.
+      security:
+        - bearerAuth: []
+      responses:
+        "202":
+          description: Export queued, or an existing export returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryExportResponse"
+        "400":
+          description: "Invalid request - missing or invalid authentication token"
+          content:
+            application/json:
+              schema:
+                $ref: "./common.yaml#/components/schemas/Error"
+        "404":
+          description: "History export is disabled"
+          content:
+            application/json:
+              schema:
+                $ref: "./common.yaml#/components/schemas/Error"
+        "500":
+          description: "Internal server error"
+          content:
+            application/json:
+              schema:
+                $ref: "./common.yaml#/components/schemas/Error"
+
+  /api/v1/account/history/export/{id}:
+    get:
+      tags:
+        - Account Data
+      operationId: getAccountHistoryExport
+      summary: /account/history/export/{id}
+      description: |
+        Returns the status of a history export queued for the signed-in account and, once it
+        is ready, a short-lived presigned S3 link to download the zip.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+          description: Export ID returned by POST /account/history/export.
+      responses:
+        "200":
+          description: The export's status, and a download link once it is ready.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryExport"
+        "400":
+          description: "Invalid request - missing or invalid authentication token, or an invalid export ID"
+          content:
+            application/json:
+              schema:
+                $ref: "./common.yaml#/components/schemas/Error"
+        "404":
+          description: "History export is disabled, or no export with that ID belongs to the signed-in account"
+          content:
+            application/json:
+              schema:
+                $ref: "./common.yaml#/components/schemas/Error"
+        "500":
+          description: "Internal server error"
           content:
             application/json:
               schema:
