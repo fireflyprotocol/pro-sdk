@@ -169,7 +169,7 @@ async def main():
         )
         log.info(f"{account_value_history_by_account=}")
 
-        # Queue an account history export and poll for up to 5 minutes until it is ready.
+        # Queue an account history export and poll it 60 times, 5s apart, until it is ready.
         # Its `url` lets anyone download the export until it expires, so don't log it.
         try:
             history_export_response = await account_data_api.request_account_history_export()
