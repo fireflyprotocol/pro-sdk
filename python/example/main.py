@@ -17,6 +17,7 @@ import time
 from bluefin_pro_sdk import BluefinProSdk, Order, Environment
 from crypto_helpers.signature import SuiWallet
 from openapi_client.models.account_data_stream import AccountDataStream
+from openapi_client.exceptions import NotFoundException
 from openapi_client.models.transaction_type import TransactionType
 import openapi_client as api
 
@@ -168,23 +169,26 @@ async def main():
         )
         log.info(f"{account_value_history_by_account=}")
 
-        # Queue an account history export and poll until it is ready.
+        # Queue an account history export and poll for up to 5 minutes until it is ready.
         # Its `url` lets anyone download the export until it expires, so don't log it.
-        history_export_response = await account_data_api.request_account_history_export()
-        while True:
-            history_export = await account_data_api.get_account_history_export(
-                history_export_response.id
+        try:
+            history_export_response = await account_data_api.request_account_history_export()
+            for _ in range(60):
+                history_export = await account_data_api.get_account_history_export(
+                    history_export_response.id
+                )
+                if history_export.status in (
+                    api.HistoryExportStatus.HistoryExportStatusReady,
+                    api.HistoryExportStatus.HistoryExportStatusFailed,
+                ):
+                    break
+                await asyncio.sleep(5)
+            log.info(
+                f"history export {history_export.id} {history_export.status.value}: "
+                f"{history_export.row_count} rows, {history_export.size_bytes} bytes"
             )
-            if history_export.status in (
-                api.HistoryExportStatus.HistoryExportStatusReady,
-                api.HistoryExportStatus.HistoryExportStatusFailed,
-            ):
-                break
-            await asyncio.sleep(5)
-        log.info(
-            f"history export {history_export.id} {history_export.status.value}: "
-            f"{history_export.row_count} rows, {history_export.size_bytes} bytes"
-        )
+        except NotFoundException:
+            log.info("history export is disabled in this environment")
 
         # Subscribe to WebSockets and log events as they arrive.
         async with await client.create_account_data_stream_listener(
