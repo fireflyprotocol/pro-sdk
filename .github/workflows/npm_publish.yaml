@@ -4,9 +4,13 @@ on:
   push:
     tags:
       - ts-release-*
+      - ts-pre-release-*
 
 jobs:
   publish-ts:
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -27,6 +31,6 @@ jobs:
         run: yarn build
 
       - name: Publish to NPM
-        run: npm publish
+        run: npm publish --tag "$DIST_TAG"
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          DIST_TAG: ${{ startsWith(github.ref_name, 'ts-pre-release-') && 'pre-release' || 'latest' }}
